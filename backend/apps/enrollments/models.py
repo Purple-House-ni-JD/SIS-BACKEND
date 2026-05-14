@@ -10,6 +10,11 @@ class Enrollment(models.Model):
 
     class Meta:
         unique_together = ("student", "course")
+        indexes = [
+            models.Index(fields=["student"]),
+            models.Index(fields=["course"]),
+            models.Index(fields=["student", "course"]),
+        ]
 
     def __str__(self):
         return f"{self.student.username} → {self.course.code}"
