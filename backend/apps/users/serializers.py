@@ -22,12 +22,14 @@ class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ["id", "username", "email", "first_name", "last_name", "role", "is_verified", "student_profile", "instructor_profile"]
-        read_only_fields = ["is_verified"]
+        read_only_fields = ["is_verified", "role"]
 
 
 class UserCreateSerializer(BaseUserCreateSerializer):
     class Meta(BaseUserCreateSerializer.Meta):
         model = User
-        fields = ["id", "username", "email", "password", "re_password", "first_name", "last_name", "role"]
+        fields = ["id", "username", "email", "password", "re_password", "first_name", "last_name"]
 
-
+    def create(self, validated_data):
+        validated_data["role"] = "student"
+        return super().create(validated_data)
