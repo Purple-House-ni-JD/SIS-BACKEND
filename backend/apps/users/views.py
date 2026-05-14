@@ -2,7 +2,7 @@ from rest_framework import viewsets, mixins
 from rest_framework.permissions import IsAuthenticated
 from .models import User
 from .serializers import UserSerializer
-from apps.users.permissions import IsAdmin, IsAdminOrInstructor
+from .permissions import IsAdmin, IsAdminOrSelf
 
 
 class UserViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, mixins.UpdateModelMixin, viewsets.GenericViewSet):
@@ -12,5 +12,4 @@ class UserViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, mixins.Updat
     def get_permissions(self):
         if self.action == "list":
             return [IsAdmin()]
-        return [IsAuthenticated()]
-
+        return [IsAdminOrSelf()]
