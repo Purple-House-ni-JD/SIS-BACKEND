@@ -6,12 +6,12 @@ from apps.courses.views import CourseViewSet
 
 router = DefaultRouter()
 router.register(r"users", UserViewSet, basename="users")
+router.register(r"courses", CourseViewSet, basename="courses")
+
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("auth/", include("djoser.urls")),
     path("auth/", include("djoser.urls.jwt")),
     path("api/", include(router.urls)),
-
-    router.register(r"courses", CourseViewSet, basename="courses")
 ]

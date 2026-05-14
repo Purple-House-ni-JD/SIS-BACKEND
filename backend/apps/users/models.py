@@ -1,6 +1,5 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
-from apps.users.models import User
 
 
 class User(AbstractUser):
@@ -13,6 +12,12 @@ class User(AbstractUser):
     role = models.CharField(max_length=20, choices=ROLE_CHOICES)
     is_verified = models.BooleanField(default=False)
 
+    class Meta:
+        indexes = [
+            models.Index(fields=["role"]),
+            models.Index(fields=["email"]),
+        ]
+
     def __str__(self):
         return f"{self.username} ({self.role})"
 
@@ -23,6 +28,12 @@ class StudentProfile(models.Model):
     program = models.CharField(max_length=100)
     year_level = models.IntegerField()
 
+    class Meta:
+        indexes = [
+            models.Index(fields=["program"]),
+            models.Index(fields=["year_level"]),
+        ]
+
     def __str__(self):
         return f"{self.user.username} - {self.student_id}"
 
@@ -31,6 +42,11 @@ class InstructorProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="instructor_profile")
     employee_id = models.CharField(max_length=20, unique=True)
     department = models.CharField(max_length=100)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=["department"]),
+        ]
 
     def __str__(self):
         return f"{self.user.username} - {self.employee_id}"

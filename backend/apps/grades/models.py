@@ -8,5 +8,10 @@ class Grade(models.Model):
     remarks = models.CharField(max_length=50)
     updated_at = models.DateTimeField(auto_now=True)
 
+    class Meta:
+        indexes = [
+            models.Index(fields=["enrollment"]),
+        ]
+
     def __str__(self):
         return f"{self.enrollment} - {self.score}"
