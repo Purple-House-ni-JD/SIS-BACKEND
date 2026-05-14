@@ -1,6 +1,6 @@
 from djoser.serializers import UserCreateSerializer as BaseUserCreateSerializer
 from rest_framework import serializers
-from .models import User, StudentProfile, InstructorProfile
+from .models import User, StudentProfile, InstructorProfile, Course
 
 
 class StudentProfileSerializer(serializers.ModelSerializer):
@@ -29,3 +29,15 @@ class UserCreateSerializer(BaseUserCreateSerializer):
     class Meta(BaseUserCreateSerializer.Meta):
         model = User
         fields = ["id", "username", "email", "password", "re_password", "first_name", "last_name", "role"]
+
+class CourseSerializer(serializers.ModelSerializer):
+    instructor_name = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Course
+        fields = ["id", "code", "title", "description", "instructor", "instructor_name", "created_at"]
+        read_only_fields = ["created_at"]
+
+    def get_instructor_name(self, obj):
+        return obj.instructor.get_full_name() or obj.instructor.username
+
