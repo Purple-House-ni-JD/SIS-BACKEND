@@ -57,3 +57,13 @@ class IsAdminOrInstructorOwnGrade(BasePermission):
         if request.user.role == "admin":
             return True
         return getattr(obj, "enrollment", None) and getattr(obj.enrollment.course, "instructor", None) == request.user
+
+
+class IsAdminOrAnnouncementAuthor(BasePermission):
+    def has_permission(self, request, view):
+        return request.user.is_authenticated
+
+    def has_object_permission(self, request, view, obj):
+        if request.user.role == "admin":
+            return True
+        return getattr(obj, "created_by_id", None) == request.user.id
