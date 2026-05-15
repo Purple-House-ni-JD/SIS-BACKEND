@@ -2,18 +2,15 @@ from rest_framework import serializers
 
 from .models import InstructorProfile, StudentProfile, User
 
-
 class StudentProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = StudentProfile
         fields = ["student_id", "program", "year_level"]
 
-
 class InstructorProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = InstructorProfile
         fields = ["employee_id", "department"]
-
 
 class UserSerializer(serializers.ModelSerializer):
     student_profile = StudentProfileSerializer(read_only=True)
