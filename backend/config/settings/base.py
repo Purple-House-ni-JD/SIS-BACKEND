@@ -1,8 +1,13 @@
 from decouple import config
 from datetime import timedelta
 from pathlib import Path
+from urllib.parse import urlparse
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
+
+FRONTEND_URL = config("FRONTEND_URL", default="http://localhost:5173")
+SIS_SITE_NAME = config("SIS_SITE_NAME", default="Student Information System")
+_frontend = urlparse(FRONTEND_URL)
 
 SECRET_KEY = config("SECRET_KEY")
 
@@ -39,7 +44,7 @@ ROOT_URLCONF = "config.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -102,12 +107,18 @@ SIMPLE_JWT = {
 
 DJOSER = {
     "USER_CREATE_PASSWORD_RETYPE": True,
-    "SEND_ACTIVATION_EMAIL": True,
+    "SEND_ACTIVATION_EMAIL": False,
+    "DOMAIN": _frontend.netloc or "localhost:5173",
+    "SITE_NAME": SIS_SITE_NAME,
+    "PROTOCOL": _frontend.scheme or "http",
     "ACTIVATION_URL": "activate/{uid}/{token}",
     "PASSWORD_RESET_CONFIRM_URL": "password/reset/{uid}/{token}",
+    "LOGIN_FIELD": "email",
     "SERIALIZERS": {
-        "user_create": "apps.users.serializers.UserCreateSerializer",
+        "user_create": "apps.users.serializers.DisabledUserRegistrationSerializer",
+        "user_create_password_retype": "apps.users.serializers.DisabledUserRegistrationSerializer",
         "current_user": "apps.users.serializers.UserSerializer",
+        "user": "apps.users.serializers.UserSerializer",
     },
 }
 

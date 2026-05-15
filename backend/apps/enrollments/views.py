@@ -1,16 +1,25 @@
-from rest_framework import viewsets, mixins
+from rest_framework import mixins, viewsets
 from rest_framework.permissions import IsAuthenticated
 from .models import Enrollment
 from .serializers import EnrollmentSerializer
 from apps.users.permissions import IsAdmin, IsAdminOrInstructorOwnEnrollment
 
 
-class EnrollmentViewSet(mixins.ListModelMixin, mixins.CreateModelMixin, mixins.DestroyModelMixin, viewsets.GenericViewSet):
+class EnrollmentViewSet(
+    mixins.ListModelMixin,
+    mixins.CreateModelMixin,
+    mixins.RetrieveModelMixin,
+    mixins.UpdateModelMixin,
+    mixins.DestroyModelMixin,
+    viewsets.GenericViewSet,
+):
     serializer_class = EnrollmentSerializer
 
     def get_permissions(self):
         if self.action in ("create", "destroy"):
             return [IsAdminOrInstructorOwnEnrollment()]
+        if self.action in ("retrieve", "update", "partial_update"):
+            return [IsAdmin()]
         return [IsAuthenticated()]
 
     def get_queryset(self):
