@@ -75,3 +75,9 @@ class UserActivationView(APIView):
         user.is_verified = True
         user.save()
         return Response(status=status.HTTP_204_NO_CONTENT)
+    
+
+# from django.contrib.auth.hashers import make_password
+
+# hashed_password = make_password("defaultpassword")
+# print(hashed_password)

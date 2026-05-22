@@ -2,7 +2,7 @@ from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
 from .models import Course
 from .serializers import CourseSerializer
-from apps.users.permissions import IsAdmin, IsAdminOrInstructorOwnCourse
+from apps.users.permissions import IsAdminOrInstructorOwnCourse, IsAdmin
 
 
 class CourseViewSet(viewsets.ModelViewSet):
@@ -11,7 +11,7 @@ class CourseViewSet(viewsets.ModelViewSet):
 
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy"):
-            return [IsAdminOrInstructorOwnCourse()]
+            return [IsAdmin()]
         return [IsAuthenticated()]
 
     def get_queryset(self):
